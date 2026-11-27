@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEXORA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080e1b;color:white;
+ font-family:Arial,sans-serif;padding:16px
+}
+header{
+ background:#101d35;padding:20px;
+ border-bottom:3px solid #168cff
+}
+h1{color:#35b5ff;margin:0}
+.card{
+ background:#14233c;padding:18px;
+ border:1px solid #304967;border-radius:12px;
+ margin:15px 0
+}
+h3{color:#35b5ff}
+select,input,button{
+ width:100%;padding:14px;margin:7px 0;
+ border:0;border-radius:8px;font-size:15px
+}
+select,input{background:#263b59;color:white}
+button{
+ background:#087cff;color:white;font-weight:bold;
+ cursor:pointer
+}
+.grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px
+}
+.item{
+ background:#203552;padding:15px;
+ border-radius:9px;cursor:pointer
+}
+small{color:#afc1d9}
+#result{color:#ffc34d}
+#deviceResult{overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NEXORA</h1>
+<p>MULTI SERVICE TOOL</p>
+</header>
+
+<div class="card">
+<h3>CONTROL CENTER</h3>
+<p>Selamat datang di NEXORA.</p>
+<p id="result">SYSTEM: DEVELOPMENT MODE</p>
+</div>
+
+<div class="card">
+<h3>DEVICE SELECTOR</h3>
+
+<select id="brand">
+<option>Samsung</option>
+<option>OPPO</option>
+<option>Vivo</option>
+<option>Xiaomi</option>
+<option>Redmi</option>
+<option>Realme</option>
+<option>Infinix</option>
+<option>Tecno</option>
+<option>Huawei</option>
+<option>Motorola</option>
+<option>Nokia</option>
+<option>iPhone</option>
+</select>
+
+<input id="model" placeholder="Masukkan model HP">
+
+<button onclick="saveDevice()">SIMPAN PERANGKAT</button>
+
+<p id="deviceResult">Belum ada perangkat dipilih.</p>
+</div>
+
+<div class="card">
+<h3>SERVICE MODULES</h3>
+
+<div class="grid">
+
+<div class="item" onclick="showDeviceInfo()" style="cursor:pointer">
+<b>01. Device Info</b><br>
+<small>Tekan untuk melihat informasi HP</small>
+</div>
+
+<div class="item" onclick="checkUSB()" style="cursor:pointer">
+<b>02. USB Connect</b><br>
+<small>Tekan untuk cek USB</small>
+</div>
+
+<div class="item" onclick="showFirmware()">
+<b>03. Firmware</b><br>
+<small>Informasi sistem</small>
+</div>
+
+<div class="item" onclick="showBackup()">
+<b>04. Backup</b><br>
+<small>Cadangan data</small>
+</div>
+
+<div class="item" onclick="showDiagnostics()">
+<b>05. Diagnostics</b><br>
+<small>Diagnosis HP</small>
+</div>
+
+<div class="item" onclick="showRecovery()">
+<b>06. Recovery</b><br>
+<small>Pemulihan sistem</small>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h3>SYSTEM STATUS</h3>
+<p>USB: NOT CONNECTED</p>
+<p>ENGINE: DEVELOPMENT</p>
+</div>
+
+<script>
+function saveDevice(){
+ const brand=document.getElementById("brand").value;
+ const model=document.getElementById("model").value.trim();
+
+ if(!model){
+  alert("Masukkan model HP dahulu!");
+  return;
+ }
+
+ try{
+  localStorage.setItem("nexoraBrand",brand);
+  localStorage.setItem("nexoraModel",model);
+ }catch(error){
+  alert("Penyimpanan tidak tersedia di browser ini.");
+  return;
+ }
+
+ document.getElementById("deviceResult").innerText=
+ "Perangkat: "+brand+" "+model+" (tersimpan)";
+}
+
+function getDevice(){
+ const brand=document.getElementById("brand").value;
+ const model=document.getElementById("model").value.trim();
+
+ if(!model){
+  alert("Masukkan model HP dahulu!");
+  return null;
+ }
+
+ return {brand,model};
+}
+
+function showDeviceInfo(){
+ const d=getDevice();
+ if(!d)return;
+ alert("NEXORA DEVICE INFO\nMerek: "+d.brand+"\nModel: "+d.model);
+}
+
+function checkUSB(){
+ alert("NEXORA USB CHECK\nStatus: Belum terdeteksi.\nKoneksi USB belum tersedia pada versi ini.");
+}
+
+function showFirmware(){
+ const d=getDevice();
+ if(!d)return;
+ alert("NEXORA FIRMWARE INFO\nMerek: "+d.brand+
+ "\nModel: "+d.model+
+ "\nInformasi firmware belum tersedia.");
+}
+
+function showBackup(){
+ const d=getDevice();
+ if(!d)return;
+ alert("NEXORA BACKUP\nPerangkat: "+d.brand+" "+d.model+
+ "\nStatus: Menunggu koneksi perangkat.\nBackup belum dijalankan.");
+}
+
+function showDiagnostics(){
+ const d=getDevice();
+ if(!d)return;
+ alert("NEXORA DIAGNOSTICS\nModel: "+d.model+
+ "\nStatus: Menunggu pemeriksaan perangkat.");
+}
+
+function showRecovery(){
+ const d=getDevice();
+ if(!d)return;
+ alert("NEXORA RECOVERY\nModel: "+d.model+
+ "\nStatus: Menunggu koneksi perangkat.\nPemulihan belum dijalankan.");
+}
+
+window.onload=function(){
+ try{
+  const b=localStorage.getItem("nexoraBrand");
+  const m=localStorage.getItem("nexoraModel");
+
+  if(b)document.getElementById("brand").value=b;
+
+  if(m){
+   document.getElementById("model").value=m;
+   document.getElementById("deviceResult").innerText=
+   "Perangkat: "+b+" "+m+" (tersimpan)";
+  }
+ }catch(error){
+  document.getElementById("deviceResult").innerText=
+  "Penyimpanan browser tidak tersedia.";
+ }
+};function showDeviceInfo(){
+ const brand=document.getElementById("brand").value;
+ const model=document.getElementById("model").value.trim();
+
+ if(!model){
+   alert("Masukkan model HP dan tekan SIMPAN PERANGKAT dahulu!");
+   return;
+ }
+
+ alert(
+   "NEXORA - DEVICE INFO\n\n"+
+   "Merek: "+brand+"\n"+
+   "Model: "+model+"\n"+
+   "Status: Input manual\n"+
+   "USB: Belum terhubung"
+ );
+}function checkUSB(){
+ alert(
+   "NEXORA - USB CONNECT\n\n"+
+   "Perangkat: OPPO A74\n"+
+   "Status: Belum terdeteksi\n\n"+
+   "Fitur pemeriksaan USB masih dalam tahap pengembangan."
+ );
+}
+</script>
+
+</body>
+</html>
