@@ -228,50 +228,58 @@ function showDeviceInfo(){
  );
 }
 
+
 async function checkUSB(){
 
  const status=document.getElementById("usbStatus");
 
+ if(!status){
+  alert("NEXORA: Elemen status USB tidak ditemukan.");
+  return;
+ }
+
  if(!window.isSecureContext){
-  status.innerText="USB: MEMERLUKAN HTTPS";
-  alert("NEXORA: Buka website melalui HTTPS.");
+  status.innerText="USB: HTTPS DIPERLUKAN";
   return;
  }
 
  if(!("usb" in navigator)){
-  status.innerText="USB: WEBUSB TIDAK TERSEDIA";
-  alert("Browser ini tidak menyediakan WebUSB.");
+  status.innerText="USB: TIDAK DIDUKUNG";
   return;
  }
 
  try{
-  status.innerText="USB: MENUNGGU PEMILIHAN";
+  status.innerText="USB: MEMERIKSA PERANGKAT...";
 
-  const device=await navigator.usb.requestDevice({
-   filters:[{}]
-  });
+  const devices=await navigator.usb.getDevices();
 
-  status.innerText="USB: PERANGKAT DIPILIH";
+  if(devices.length>0){
+   status.innerText="USB: "+devices.length+" PERANGKAT DIIZINKAN";
 
-  alert(
-   "NEXORA USB CONNECT\n\n"+
-   "Nama: "+(device.productName || "Tidak diketahui")+
-   "\nVendor ID: "+device.vendorId+
-   "\nProduct ID: "+device.productId+
-   "\nStatus: Perangkat dipilih"
-  );
+   alert(
+    "NEXORA USB CONNECT\n\n"+
+    "Perangkat diizinkan: "+devices.length+
+    "\nNama: "+(devices[0].productName || "Tidak diketahui")+
+    "\nStatus: Perangkat USB ditemukan."
+   );
+
+  }else{
+   status.innerText="USB: BELUM ADA PERANGKAT";
+
+   alert(
+    "NEXORA USB CONNECT\n\n"+
+    "Belum ada perangkat USB yang diizinkan.\n"+
+    "Sambungkan perangkat USB eksternal untuk pengujian."
+   );
+  }
 
  }catch(error){
+  status.innerText="USB: GAGAL MEMERIKSA";
 
-  status.innerText="USB: BELUM TERHUBUNG";
-
-  alert(
-   "NEXORA USB CONNECT\n\n"+
-   "Pemilihan USB dibatalkan atau gagal.\n"+
-   "Keterangan: "+error.message
-  );
+  alert("Pemeriksaan USB gagal:\n"+error.message);
  }
 }
+
 
 function showFirmware(){
  const d=getDevice();
