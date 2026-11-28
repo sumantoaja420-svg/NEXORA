@@ -231,12 +231,24 @@ window.onload=function(){
    "USB: Belum terhubung"
  );
 }function checkUSB(){
- alert(
-   "NEXORA - USB CONNECT\n\n"+
-   "Perangkat: OPPO A74\n"+
-   "Status: Belum terdeteksi\n\n"+
-   "Fitur pemeriksaan USB masih dalam tahap pengembangan."
- );
+ if(!("usb" in navigator)){
+  alert("NEXORA USB CONNECT\n\nWebUSB tidak tersedia di browser ini.");
+  return;
+ }
+
+ navigator.usb.requestDevice({filters:[]})
+ .then(device=>{
+  alert(
+   "NEXORA USB CONNECT\n\n"+
+   "Nama perangkat: "+(device.productName || "Tidak diketahui")+
+   "\nVendor ID: "+device.vendorId+
+   "\nProduct ID: "+device.productId+
+   "\nStatus: Perangkat USB dipilih"
+  );
+ })
+ .catch(error=>{
+  alert("USB belum dipilih atau tidak tersedia.\n"+error.message);
+ });
 }
 </script>
 
