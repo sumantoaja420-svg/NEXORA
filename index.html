@@ -4,45 +4,92 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NEXORA</title>
+<title>NEXORA MULTI SERVICE TOOL</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;background:#080e1b;color:white;
- font-family:Arial,sans-serif;padding:16px
+ margin:0;
+ padding:16px;
+ background:#080e1b;
+ color:white;
+ font-family:Arial,sans-serif;
 }
+
 header{
- background:#101d35;padding:20px;
- border-bottom:3px solid #168cff
+ background:#101d35;
+ padding:20px;
+ border-bottom:3px solid #168cff;
+ border-radius:12px;
 }
+
 h1{color:#35b5ff;margin:0}
-.card{
- background:#14233c;padding:18px;
- border:1px solid #304967;border-radius:12px;
- margin:15px 0
-}
 h3{color:#35b5ff}
+
+.card{
+ background:#14233c;
+ padding:18px;
+ border:1px solid #304967;
+ border-radius:12px;
+ margin:15px 0;
+}
+
 select,input,button{
- width:100%;padding:14px;margin:7px 0;
- border:0;border-radius:8px;font-size:15px
+ width:100%;
+ padding:14px;
+ margin:7px 0;
+ border:0;
+ border-radius:8px;
+ font-size:15px;
 }
-select,input{background:#263b59;color:white}
+
+select,input{
+ background:#263b59;
+ color:white;
+}
+
 button{
- background:#087cff;color:white;font-weight:bold;
- cursor:pointer
+ background:#087cff;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
 }
+
+button:active{opacity:.7}
+
 .grid{
- display:grid;grid-template-columns:1fr 1fr;gap:10px
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
 }
+
 .item{
- background:#203552;padding:15px;
- border-radius:9px;cursor:pointer
+ background:#203552;
+ padding:15px;
+ border-radius:9px;
+ cursor:pointer;
 }
+
 small{color:#afc1d9}
+
 #result{color:#ffc34d}
 #deviceResult{overflow-wrap:anywhere}
+
+.status{
+ color:#ffc34d;
+ font-weight:bold;
+}
+
+footer{
+ text-align:center;
+ color:#7890aa;
+ padding:20px;
+ font-size:12px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -86,14 +133,14 @@ small{color:#afc1d9}
 
 <div class="grid">
 
-<div class="item" onclick="showDeviceInfo()" style="cursor:pointer">
+<div class="item" onclick="showDeviceInfo()">
 <b>01. Device Info</b><br>
-<small>Tekan untuk melihat informasi HP</small>
+<small>Informasi perangkat</small>
 </div>
 
-<div class="item" onclick="checkUSB()" style="cursor:pointer">
+<div class="item" onclick="checkUSB()">
 <b>02. USB Connect</b><br>
-<small>Tekan untuk cek USB</small>
+<small>Pemeriksaan USB</small>
 </div>
 
 <div class="item" onclick="showFirmware()">
@@ -121,11 +168,18 @@ small{color:#afc1d9}
 
 <div class="card">
 <h3>SYSTEM STATUS</h3>
-<p>USB: NOT CONNECTED</p>
+<p id="usbStatus" class="status">USB: BELUM DIPERIKSA</p>
 <p>ENGINE: DEVELOPMENT</p>
+<p>PLATFORM: WEB</p>
 </div>
 
+<footer>
+NEXORA MULTI SERVICE TOOL<br>
+Development Version
+</footer>
+
 <script>
+
 function saveDevice(){
  const brand=document.getElementById("brand").value;
  const model=document.getElementById("model").value.trim();
@@ -139,12 +193,15 @@ function saveDevice(){
   localStorage.setItem("nexoraBrand",brand);
   localStorage.setItem("nexoraModel",model);
  }catch(error){
-  alert("Penyimpanan tidak tersedia di browser ini.");
+  alert("Penyimpanan browser tidak tersedia.");
   return;
  }
 
  document.getElementById("deviceResult").innerText=
  "Perangkat: "+brand+" "+model+" (tersimpan)";
+
+ document.getElementById("result").innerText=
+ "SYSTEM: DEVICE SAVED";
 }
 
 function getDevice(){
@@ -162,95 +219,126 @@ function getDevice(){
 function showDeviceInfo(){
  const d=getDevice();
  if(!d)return;
- alert("NEXORA DEVICE INFO\nMerek: "+d.brand+"\nModel: "+d.model);
+
+ alert(
+  "NEXORA DEVICE INFO\n\n"+
+  "Merek: "+d.brand+"\n"+
+  "Model: "+d.model+"\n"+
+  "Input: Manual"
+ );
 }
 
-function checkUSB(){
- alert("NEXORA USB CHECK\nStatus: Belum terdeteksi.\nKoneksi USB belum tersedia pada versi ini.");
+async function checkUSB(){
+
+ const status=document.getElementById("usbStatus");
+
+ if(!window.isSecureContext){
+  status.innerText="USB: MEMERLUKAN HTTPS";
+  alert("NEXORA: Buka website melalui HTTPS.");
+  return;
+ }
+
+ if(!("usb" in navigator)){
+  status.innerText="USB: WEBUSB TIDAK TERSEDIA";
+  alert("Browser ini tidak menyediakan WebUSB.");
+  return;
+ }
+
+ try{
+  status.innerText="USB: MENUNGGU PEMILIHAN";
+
+  const device=await navigator.usb.requestDevice({
+   filters:[{}]
+  });
+
+  status.innerText="USB: PERANGKAT DIPILIH";
+
+  alert(
+   "NEXORA USB CONNECT\n\n"+
+   "Nama: "+(device.productName || "Tidak diketahui")+
+   "\nVendor ID: "+device.vendorId+
+   "\nProduct ID: "+device.productId+
+   "\nStatus: Perangkat dipilih"
+  );
+
+ }catch(error){
+
+  status.innerText="USB: BELUM TERHUBUNG";
+
+  alert(
+   "NEXORA USB CONNECT\n\n"+
+   "Pemilihan USB dibatalkan atau gagal.\n"+
+   "Keterangan: "+error.message
+  );
+ }
 }
 
 function showFirmware(){
  const d=getDevice();
  if(!d)return;
- alert("NEXORA FIRMWARE INFO\nMerek: "+d.brand+
- "\nModel: "+d.model+
- "\nInformasi firmware belum tersedia.");
+
+ alert(
+  "NEXORA FIRMWARE\n\n"+
+  "Merek: "+d.brand+
+  "\nModel: "+d.model+
+  "\nInformasi firmware belum tersedia."
+ );
 }
 
 function showBackup(){
  const d=getDevice();
  if(!d)return;
- alert("NEXORA BACKUP\nPerangkat: "+d.brand+" "+d.model+
- "\nStatus: Menunggu koneksi perangkat.\nBackup belum dijalankan.");
+
+ alert(
+  "NEXORA BACKUP\n\n"+
+  "Perangkat: "+d.brand+" "+d.model+
+  "\nStatus: Belum dijalankan."
+ );
 }
 
 function showDiagnostics(){
  const d=getDevice();
  if(!d)return;
- alert("NEXORA DIAGNOSTICS\nModel: "+d.model+
- "\nStatus: Menunggu pemeriksaan perangkat.");
+
+ alert(
+  "NEXORA DIAGNOSTICS\n\n"+
+  "Perangkat: "+d.brand+" "+d.model+
+  "\nStatus: Menunggu pemeriksaan."
+ );
 }
 
 function showRecovery(){
  const d=getDevice();
  if(!d)return;
- alert("NEXORA RECOVERY\nModel: "+d.model+
- "\nStatus: Menunggu koneksi perangkat.\nPemulihan belum dijalankan.");
+
+ alert(
+  "NEXORA RECOVERY\n\n"+
+  "Perangkat: "+d.brand+" "+d.model+
+  "\nStatus: Belum dijalankan."
+ );
 }
 
 window.onload=function(){
  try{
-  const b=localStorage.getItem("nexoraBrand");
-  const m=localStorage.getItem("nexoraModel");
+  const brand=localStorage.getItem("nexoraBrand");
+  const model=localStorage.getItem("nexoraModel");
 
-  if(b)document.getElementById("brand").value=b;
-
-  if(m){
-   document.getElementById("model").value=m;
-   document.getElementById("deviceResult").innerText=
-   "Perangkat: "+b+" "+m+" (tersimpan)";
+  if(brand){
+   document.getElementById("brand").value=brand;
   }
+
+  if(model){
+   document.getElementById("model").value=model;
+   document.getElementById("deviceResult").innerText=
+    "Perangkat: "+brand+" "+model+" (tersimpan)";
+  }
+
  }catch(error){
   document.getElementById("deviceResult").innerText=
-  "Penyimpanan browser tidak tersedia.";
+   "Penyimpanan browser tidak tersedia.";
  }
-};function showDeviceInfo(){
- const brand=document.getElementById("brand").value;
- const model=document.getElementById("model").value.trim();
+};
 
- if(!model){
-   alert("Masukkan model HP dan tekan SIMPAN PERANGKAT dahulu!");
-   return;
- }
-
- alert(
-   "NEXORA - DEVICE INFO\n\n"+
-   "Merek: "+brand+"\n"+
-   "Model: "+model+"\n"+
-   "Status: Input manual\n"+
-   "USB: Belum terhubung"
- );
-}function checkUSB(){
- if(!("usb" in navigator)){
-  alert("NEXORA USB CONNECT\n\nWebUSB tidak tersedia di browser ini.");
-  return;
- }
-
- navigator.usb.requestDevice({filters:[]})
- .then(device=>{
-  alert(
-   "NEXORA USB CONNECT\n\n"+
-   "Nama perangkat: "+(device.productName || "Tidak diketahui")+
-   "\nVendor ID: "+device.vendorId+
-   "\nProduct ID: "+device.productId+
-   "\nStatus: Perangkat USB dipilih"
-  );
- })
- .catch(error=>{
-  alert("USB belum dipilih atau tidak tersedia.\n"+error.message);
- });
-}
 </script>
-
 </body>
 </html>
