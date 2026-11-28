@@ -4,383 +4,749 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080e1b">
 <title>NEXORA MULTI SERVICE TOOL</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- padding:16px;
- background:#080e1b;
- color:white;
- font-family:Arial,sans-serif;
-}
-
-header{
- background:#101d35;
- padding:20px;
- border-bottom:3px solid #168cff;
- border-radius:12px;
-}
-
-h1{color:#35b5ff;margin:0}
+body{margin:0;padding:15px;background:#080e1b;color:white;font-family:Arial,sans-serif}
+header{background:#101d35;padding:20px;border-bottom:3px solid #168cff;border-radius:12px}
+h1{color:#35b5ff;margin:0;font-size:30px}
 h3{color:#35b5ff}
-
-.card{
- background:#14233c;
- padding:18px;
- border:1px solid #304967;
- border-radius:12px;
- margin:15px 0;
-}
-
-select,input,button{
- width:100%;
- padding:14px;
- margin:7px 0;
- border:0;
- border-radius:8px;
- font-size:15px;
-}
-
-select,input{
- background:#263b59;
- color:white;
-}
-
-button{
- background:#087cff;
- color:white;
- font-weight:bold;
- cursor:pointer;
-}
-
+.card{background:#14233c;padding:17px;border:1px solid #304967;border-radius:12px;margin:15px 0}
+select,input,textarea,button{width:100%;padding:14px;margin:7px 0;border:0;border-radius:8px;font-size:15px}
+select,input,textarea{background:#263b59;color:white}
+textarea{min-height:85px;resize:vertical}
+button{background:#087cff;color:white;font-weight:bold;cursor:pointer}
 button:active{opacity:.7}
-
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-
-.item{
- background:#203552;
- padding:15px;
- border-radius:9px;
- cursor:pointer;
-}
-
+.secondary{background:#344b69}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#203552;padding:15px;border-radius:9px;cursor:pointer;min-height:75px}
+.item:active{background:#31547e}
 small{color:#afc1d9}
-
-#result{color:#ffc34d}
-#deviceResult{overflow-wrap:anywhere}
-
-.status{
- color:#ffc34d;
- font-weight:bold;
-}
-
-footer{
- text-align:center;
- color:#7890aa;
- padding:20px;
- font-size:12px;
-}
+.status{color:#ffc34d;font-weight:bold;overflow-wrap:anywhere}
+.note{background:#0c192c;border-left:3px solid #168cff;padding:12px;border-radius:6px;color:#c5d5e9;font-size:13px;line-height:1.6}
+.hidden{display:none!important}
+.test-row{background:#203552;padding:12px;border-radius:9px;margin:10px 0}
+label{display:block;color:#c5d5e9;font-size:13px;margin-top:10px}
+footer{text-align:center;color:#7890aa;padding:20px;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>NEXORA</h1>
 <p>MULTI SERVICE TOOL</p>
+<small>VERSION 2.1 • TECHNICIAN TEST EDITION</small>
 </header>
 
 <div class="card">
 <h3>CONTROL CENTER</h3>
 <p>Selamat datang di NEXORA.</p>
-<p id="result">SYSTEM: DEVELOPMENT MODE</p>
+<p id="result" class="status">SYSTEM: READY FOR TESTING</p>
+<p class="note">NEXORA versi pengujian teknisi. Beberapa fungsi membutuhkan izin browser atau alat teknisi tambahan.</p>
 </div>
 
 <div class="card">
 <h3>DEVICE SELECTOR</h3>
-
+<label>Merek HP</label>
 <select id="brand">
-<option>Samsung</option>
-<option>OPPO</option>
-<option>Vivo</option>
-<option>Xiaomi</option>
-<option>Redmi</option>
-<option>Realme</option>
-<option>Infinix</option>
-<option>Tecno</option>
-<option>Huawei</option>
-<option>Motorola</option>
-<option>Nokia</option>
-<option>iPhone</option>
+<option>Samsung</option><option>OPPO</option><option>Vivo</option>
+<option>Xiaomi</option><option>Redmi</option><option>Realme</option>
+<option>Infinix</option><option>Tecno</option><option>Huawei</option>
+<option>Motorola</option><option>Nokia</option><option>iPhone</option>
 </select>
-
+<label>Model HP</label>
 <input id="model" placeholder="Masukkan model HP">
-
 <button onclick="saveDevice()">SIMPAN PERANGKAT</button>
-
 <p id="deviceResult">Belum ada perangkat dipilih.</p>
 </div>
 
 <div class="card">
 <h3>SERVICE MODULES</h3>
-
 <div class="grid">
-
-<div class="item" onclick="showDeviceInfo()">
-<b>01. Device Info</b><br>
-<small>Informasi perangkat</small>
-</div>
-
-<div class="item" onclick="checkUSB()">
-<b>02. USB Connect</b><br>
-<small>Pemeriksaan USB</small>
-</div>
-
-<div class="item" onclick="showFirmware()">
-<b>03. Firmware</b><br>
-<small>Informasi sistem</small>
-</div>
-
-<div class="item" onclick="showBackup()">
-<b>04. Backup</b><br>
-<small>Cadangan data</small>
-</div>
-
-<div class="item" onclick="showDiagnostics()">
-<b>05. Diagnostics</b><br>
-<small>Diagnosis HP</small>
-</div>
-
-<div class="item" onclick="showRecovery()">
-<b>06. Recovery</b><br>
-<small>Pemulihan sistem</small>
-</div>
-
+<div class="item" onclick="showDeviceInfo()"><b>01. Device Info</b><br><small>Informasi perangkat</small></div>
+<div class="item" onclick="checkUSB()"><b>02. USB Connect</b><br><small>Pemeriksaan USB</small></div>
+<div class="item" onclick="showFirmware()"><b>03. Firmware Info</b><br><small>Informasi sistem</small></div>
+<div class="item" onclick="showBackup()"><b>04. Backup</b><br><small>Cadangan data NEXORA</small></div>
+<div class="item" onclick="showDiagnostics()"><b>05. Diagnostics</b><br><small>Diagnosis browser</small></div>
+<div class="item" onclick="restoreBackup()"><b>06. Restore</b><br><small>Pulihkan cadangan</small></div>
+<div class="item" onclick="showRecovery()"><b>07. Recovery</b><br><small>Panduan pemulihan</small></div>
+<div class="item" onclick="openManualFirmware()"><b>08. Manual Firmware</b><br><small>Input firmware manual</small></div>
+<div class="item" onclick="openTechnicianTest()"><b>09. Technician Test</b><br><small>Pengujian teknisi</small></div>
 </div>
 </div>
 
 <div class="card">
 <h3>SYSTEM STATUS</h3>
 <p id="usbStatus" class="status">USB: BELUM DIPERIKSA</p>
-<p>ENGINE: DEVELOPMENT</p>
-<p>PLATFORM: WEB</p>
+<p id="testStatus" class="status">TECHNICIAN TEST: BELUM DIUJI</p>
+<p>ENGINE: WEB</p>
+<p>PLATFORM: BROWSER</p>
+</div>
+
+<!-- PANEL MANUAL FIRMWARE -->
+<div class="card hidden" id="manualPanel">
+<h3>08. MANUAL FIRMWARE</h3>
+<p class="note">Masukkan informasi firmware yang diperoleh dari pengaturan HP atau hasil pemeriksaan teknisi. Browser tidak dapat membaca fingerprint Android asli secara langsung.</p>
+
+<label>Versi Android</label>
+<input id="fwAndroid" placeholder="Contoh: Android 11">
+
+<label>Build Number</label>
+<input id="fwBuild" placeholder="Nomor build">
+
+<label>Build Fingerprint</label>
+<textarea id="fwFingerprint" placeholder="Masukkan ro.build.fingerprint"></textarea>
+
+<label>Sumber informasi</label>
+<select id="fwSource">
+<option>Input manual pengguna</option>
+<option>Hasil pemeriksaan teknisi</option>
+<option>Hasil ADB komputer</option>
+<option>Informasi pengaturan HP</option>
+</select>
+
+<button onclick="saveManualFirmware()">SIMPAN FIRMWARE</button>
+<button class="secondary" onclick="closePanels()">TUTUP PANEL</button>
+<p id="fwMessage" class="status"></p>
+</div>
+
+<!-- PANEL TECHNICIAN TEST -->
+<div class="card hidden" id="testPanel">
+<h3>09. TECHNICIAN TEST CENTER</h3>
+<p class="note">Jalankan fitur NEXORA satu per satu. Pilih PASS jika berhasil, FAIL jika gagal, atau BELUM DITES jika belum dicoba.</p>
+
+<div id="testList"></div>
+
+<label>Catatan teknisi</label>
+<textarea id="testNotes" placeholder="Tuliskan masalah, saran, atau fitur yang perlu diperbaiki..."></textarea>
+
+<button onclick="saveTechnicianTest()">SIMPAN HASIL TES</button>
+<button onclick="downloadTestReport()">UNDUH LAPORAN TES</button>
+<button class="secondary" onclick="closePanels()">TUTUP PANEL</button>
+
+<p id="testSummary" class="status"></p>
+</div>
+
+<div class="card">
+<h3>PETUNJUK TEKNISI</h3>
+<p class="note">
+1. Pilih merek dan model HP.<br>
+2. Jalankan menu 01 sampai 07.<br>
+3. Masukkan firmware jika datanya tersedia.<br>
+4. Uji Backup dan Restore dengan file percobaan.<br>
+5. Catat hasil melalui Technician Test.<br>
+6. Unduh laporan hasil pengujian.
+</p>
+</div>
+
+<div class="card">
+<h3>BATAS KEMAMPUAN NEXORA</h3>
+<p class="note">
+<strong>Device Info:</strong> membaca merek dan model yang dimasukkan pengguna.<br><br>
+<strong>USB Connect:</strong> meminta izin WebUSB jika didukung browser. Belum berarti akses ADB tersedia.<br><br>
+<strong>Firmware:</strong> informasi browser dan data firmware manual, bukan pembacaan fingerprint Android langsung.<br><br>
+<strong>Backup/Restore:</strong> hanya data konfigurasi NEXORA, bukan seluruh isi HP.<br><br>
+<strong>Diagnostics:</strong> pemeriksaan informasi yang tersedia untuk browser, bukan tes seluruh hardware.<br><br>
+<strong>Recovery:</strong> panduan dan pemeriksaan browser, bukan flashing atau reset HP.<br><br>
+<strong>ADB:</strong> memerlukan komputer dan konfigurasi teknisi.
+</p>
 </div>
 
 <footer>
 NEXORA MULTI SERVICE TOOL<br>
-Development Version
+VERSION 2.1 • TECHNICIAN TEST EDITION
 </footer>
 
 <script>
+// ===================================
+// FUNGSI DASAR
+// ===================================
 
-function saveDevice(){
- const brand=document.getElementById("brand").value;
- const model=document.getElementById("model").value.trim();
+function el(id){
+ return document.getElementById(id);
+}
 
- if(!model){
-  alert("Masukkan model HP dahulu!");
-  return;
- }
-
- try{
-  localStorage.setItem("nexoraBrand",brand);
-  localStorage.setItem("nexoraModel",model);
- }catch(error){
-  alert("Penyimpanan browser tidak tersedia.");
-  return;
- }
-
- document.getElementById("deviceResult").innerText=
- "Perangkat: "+brand+" "+model+" (tersimpan)";
-
- document.getElementById("result").innerText=
- "SYSTEM: DEVICE SAVED";
+function setResult(text){
+ el("result").innerText="SYSTEM: "+text;
 }
 
 function getDevice(){
- const brand=document.getElementById("brand").value;
- const model=document.getElementById("model").value.trim();
+ var brand=el("brand").value;
+ var model=el("model").value.trim();
 
  if(!model){
   alert("Masukkan model HP dahulu!");
   return null;
  }
 
- return {brand,model};
+ return {brand:brand,model:model};
+}
+
+function saveDevice(){
+ var d=getDevice();
+ if(!d)return;
+
+ try{
+  localStorage.setItem("nexoraBrand",d.brand);
+  localStorage.setItem("nexoraModel",d.model);
+
+  el("deviceResult").innerText=
+   "Perangkat: "+d.brand+" "+d.model+" (tersimpan)";
+
+  setResult("DEVICE SAVED");
+ }catch(e){
+  alert("Gagal menyimpan: "+e.message);
+ }
 }
 
 function showDeviceInfo(){
- const d=getDevice();
+ var d=getDevice();
  if(!d)return;
 
  alert(
   "NEXORA DEVICE INFO\n\n"+
-  "Merek: "+d.brand+"\n"+
-  "Model: "+d.model+"\n"+
-  "Input: Manual"
+  "Merek: "+d.brand+
+  "\nModel: "+d.model+
+  "\nSumber: Input manual"
  );
 }
 
+// ===================================
+// USB CONNECT
+// ===================================
 
 async function checkUSB(){
-
- const status=document.getElementById("usbStatus");
-
- if(!status){
-  alert("NEXORA: Elemen status USB tidak ditemukan.");
-  return;
- }
+ var status=el("usbStatus");
 
  if(!window.isSecureContext){
   status.innerText="USB: HTTPS DIPERLUKAN";
+  alert("WebUSB membutuhkan halaman HTTPS.");
   return;
  }
 
- if(!("usb" in navigator)){
+ if(!navigator.usb){
   status.innerText="USB: TIDAK DIDUKUNG";
+  alert("Browser ini belum mendukung WebUSB.");
   return;
  }
 
  try{
-  status.innerText="USB: MEMERIKSA PERANGKAT...";
+  status.innerText="USB: MEMERIKSA...";
 
-  const devices=await navigator.usb.getDevices();
+  var devices=await navigator.usb.getDevices();
 
-  if(devices.length>0){
-   status.innerText="USB: "+devices.length+" PERANGKAT DIIZINKAN";
+  if(devices.length===0){
+   var izin=confirm("Belum ada perangkat USB yang diizinkan. Pilih perangkat?");
+   if(!izin){
+    status.innerText="USB: BELUM DIIZINKAN";
+    return;
+   }
 
-   alert(
-    "NEXORA USB CONNECT\n\n"+
-    "Perangkat diizinkan: "+devices.length+
-    "\nNama: "+(devices[0].productName || "Tidak diketahui")+
-    "\nStatus: Perangkat USB ditemukan."
-   );
-
-  }else{
-   status.innerText="USB: BELUM ADA PERANGKAT";
-
-   alert(
-    "NEXORA USB CONNECT\n\n"+
-    "Belum ada perangkat USB yang diizinkan.\n"+
-    "Sambungkan perangkat USB eksternal untuk pengujian."
-   );
+   var device=await navigator.usb.requestDevice({filters:[]});
+   devices=[device];
   }
 
- }catch(error){
-  status.innerText="USB: GAGAL MEMERIKSA";
+  var info="NEXORA USB CONNECT\n\n";
 
-  alert("Pemeriksaan USB gagal:\n"+error.message);
+  devices.forEach(function(d,i){
+   info+="PERANGKAT "+(i+1)+
+    "\nNama: "+(d.productName||"Tidak diketahui")+
+    "\nVendor ID: "+d.vendorId+
+    "\nProduct ID: "+d.productId+"\n\n";
+  });
+
+  status.innerText="USB: "+devices.length+" PERANGKAT DIIZINKAN";
+  alert(info+"\nCatatan: izin USB bukan bukti akses ADB.");
+ }catch(e){
+  status.innerText="USB: GAGAL DIPERIKSA";
+  alert("USB gagal diperiksa: "+e.message);
  }
 }
 
+// ===================================
+// FIRMWARE
+// ===================================
+
+function loadFirmware(){
+ try{
+  return JSON.parse(localStorage.getItem("nexoraFirmware")||"{}");
+ }catch(e){
+  return {};
+ }
+}
 
 function showFirmware(){
- const d=getDevice();
+ var d=getDevice();
  if(!d)return;
 
+ var ua=navigator.userAgent;
+ var android=(ua.match(/Android\s([0-9.]+)/i)||[])[1]||"Tidak terdeteksi";
+
+ var browser="Tidak diketahui";
+ if(ua.indexOf("Edg")!==-1)browser="Microsoft Edge";
+ else if(ua.indexOf("Chrome")!==-1)browser="Google Chrome";
+ else if(ua.indexOf("Firefox")!==-1)browser="Mozilla Firefox";
+ else if(ua.indexOf("Safari")!==-1)browser="Safari";
+
+ var fw=loadFirmware();
+
  alert(
-  "NEXORA FIRMWARE\n\n"+
+  "NEXORA FIRMWARE INFO\n\n"+
   "Merek: "+d.brand+
   "\nModel: "+d.model+
-  "\nInformasi firmware belum tersedia."
+  "\nAndroid dari browser: "+android+
+  "\nBrowser: "+browser+
+  "\nKoneksi: "+(navigator.onLine?"ONLINE":"OFFLINE")+
+  "\n\nBuild: "+(fw.build||"Belum diinput")+
+  "\nFingerprint: "+(fw.fingerprint||"Belum diinput")+
+  "\nSumber: "+(fw.source||"Belum tersedia")+
+  "\n\nCatatan: data firmware manual tidak dibaca otomatis."
  );
 }
 
+// ===================================
+// MENU 08 - MANUAL FIRMWARE
+// ===================================
+
+// Didaftarkan langsung ke window agar tombol HTML
+// dapat memanggil fungsi ini secara langsung.
+
+window.openManualFirmware=function(){
+ el("testPanel").classList.add("hidden");
+ el("manualPanel").classList.remove("hidden");
+
+ var fw=loadFirmware();
+
+ el("fwAndroid").value=fw.android||"";
+ el("fwBuild").value=fw.build||"";
+ el("fwFingerprint").value=fw.fingerprint||"";
+
+ if(fw.source){
+  el("fwSource").value=fw.source;
+ }
+
+ el("fwMessage").innerText="Formulir siap digunakan.";
+ el("manualPanel").scrollIntoView({behavior:"smooth",block:"start"});
+};
+
+function saveManualFirmware(){
+ var data={
+  android:el("fwAndroid").value.trim(),
+  build:el("fwBuild").value.trim(),
+  fingerprint:el("fwFingerprint").value.trim(),
+  source:el("fwSource").value,
+  tanggal:new Date().toLocaleString("id-ID")
+ };
+
+ try{
+  localStorage.setItem("nexoraFirmware",JSON.stringify(data));
+  el("fwMessage").innerText="FIRMWARE BERHASIL DISIMPAN";
+  setResult("FIRMWARE DATA SAVED");
+  alert("Data firmware manual berhasil disimpan.");
+ }catch(e){
+  el("fwMessage").innerText="GAGAL MENYIMPAN";
+  alert("Penyimpanan gagal: "+e.message);
+ }
+}
+
+function closePanels(){
+ el("manualPanel").classList.add("hidden");
+ el("testPanel").classList.add("hidden");
+}
+
+// ===================================
+// BACKUP
+// ===================================
 
 function showBackup(){
- const d=getDevice();
+ var d=getDevice();
  if(!d)return;
 
- const backupData={
+ var data={
   aplikasi:"NEXORA",
-  versi:"1.0",
+  versi:"2.1",
   tanggal:new Date().toLocaleString("id-ID"),
   perangkat:{
    merek:d.brand,
    model:d.model
-  }
+  },
+  firmware:loadFirmware()
  };
 
  try{
-  const data=JSON.stringify(backupData,null,2);
-  const blob=new Blob([data],{
+  var blob=new Blob([JSON.stringify(data,null,2)],{
    type:"application/json"
   });
 
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
 
-  link.href=url;
-  link.download="NEXORA-BACKUP.json";
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  a.href=url;
+  a.download="NEXORA-BACKUP.json";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(function(){
+   URL.revokeObjectURL(url);
+  },1500);
 
-  alert(
-   "NEXORA BACKUP BERHASIL\n\n"+
-   "Perangkat: "+d.brand+" "+d.model+
-   "\nFile: NEXORA-BACKUP.json"+
-   "\nStatus: Cadangan data NEXORA dibuat."
-  );
-
- }catch(error){
-  alert("Backup gagal: "+error.message);
+  alert("Backup konfigurasi NEXORA berhasil dibuat.\nBukan backup seluruh isi HP.");
+ }catch(e){
+  alert("Backup gagal: "+e.message);
  }
 }
 
+// ===================================
+// RESTORE
+// ===================================
 
-function showDiagnostics(){
- const d=getDevice();
+function restoreBackup(){
+ var picker=document.createElement("input");
+ picker.type="file";
+ picker.accept=".json,application/json";
+
+ picker.onchange=function(){
+  var file=picker.files[0];
+  if(!file)return;
+
+  var reader=new FileReader();
+
+  reader.onload=function(){
+   try{
+    var data=JSON.parse(reader.result);
+
+    if(!data ||
+       data.aplikasi!=="NEXORA" ||
+       !data.perangkat ||
+       typeof data.perangkat.merek!=="string" ||
+       typeof data.perangkat.model!=="string"){
+     alert("File backup NEXORA tidak valid.");
+     return;
+    }
+
+    var brand=data.perangkat.merek;
+    var model=data.perangkat.model;
+
+    var exists=Array.from(el("brand").options).some(function(o){
+     return o.value===brand || o.text===brand;
+    });
+
+    if(!exists){
+     alert("Merek tidak tersedia dalam daftar.");
+     return;
+    }
+
+    el("brand").value=brand;
+    el("model").value=model;
+
+    localStorage.setItem("nexoraBrand",brand);
+    localStorage.setItem("nexoraModel",model);
+
+    if(data.firmware){
+     localStorage.setItem("nexoraFirmware",JSON.stringify(data.firmware));
+    }
+
+    el("deviceResult").innerText=
+     "Perangkat: "+brand+" "+model+" (dipulihkan)";
+
+    setResult("BACKUP RESTORED");
+    alert("Restore NEXORA berhasil.");
+   }catch(e){
+    alert("Gagal membaca backup: "+e.message);
+   }
+  };
+
+  reader.readAsText(file);
+ };
+
+ picker.click();
+}
+
+// ===================================
+// DIAGNOSTICS
+// ===================================
+
+async function showDiagnostics(){
+ var d=getDevice();
  if(!d)return;
+
+ var battery="Tidak didukung browser";
+ var storage="Tidak tersedia";
+ var network=navigator.onLine?"ONLINE":"OFFLINE";
+
+ try{
+  if(navigator.getBattery){
+   var b=await navigator.getBattery();
+   battery=Math.round(b.level*100)+"%, mengisi daya: "+(b.charging?"Ya":"Tidak");
+  }
+ }catch(e){
+  battery="Tidak dapat dibaca";
+ }
+
+ try{
+  if(navigator.storage && navigator.storage.estimate){
+   var s=await navigator.storage.estimate();
+   storage="Terpakai "+((s.usage||0)/1048576).toFixed(2)+
+    " MB dari batas browser "+((s.quota||0)/1048576).toFixed(2)+" MB";
+  }
+ }catch(e){
+  storage="Gagal dibaca";
+ }
+
+ var conn=navigator.connection||navigator.mozConnection||navigator.webkitConnection;
+ if(conn){
+  network+="\nJenis: "+(conn.effectiveType||"Tidak diketahui");
+ }
 
  alert(
   "NEXORA DIAGNOSTICS\n\n"+
-  "Perangkat: "+d.brand+" "+d.model+
-  "\nStatus: Menunggu pemeriksaan."
+  d.brand+" "+d.model+
+  "\n\nBaterai: "+battery+
+  "\nPenyimpanan browser: "+storage+
+  "\nJaringan: "+network+
+  "\nLayar: "+screen.width+" x "+screen.height+
+  "\n\nCatatan: bukan pemeriksaan hardware penuh."
  );
 }
+
+// ===================================
+// RECOVERY
+// ===================================
 
 function showRecovery(){
- const d=getDevice();
+ var d=getDevice();
  if(!d)return;
 
- alert(
+ var choice=prompt(
   "NEXORA RECOVERY\n\n"+
-  "Perangkat: "+d.brand+" "+d.model+
-  "\nStatus: Belum dijalankan."
+  d.brand+" "+d.model+
+  "\n\n1. Periksa status browser"+
+  "\n2. Panduan pemulihan"+
+  "\n3. Periksa data tersimpan"+
+  "\n0. Keluar"
  );
+
+ if(choice==="1"){
+  alert(
+   "Koneksi: "+(navigator.onLine?"ONLINE":"OFFLINE")+
+   "\nCookie: "+(navigator.cookieEnabled?"Aktif":"Nonaktif")+
+   "\nSecure context: "+(window.isSecureContext?"Ya":"Tidak")
+  );
+ }else if(choice==="2"){
+  alert(
+   "PANDUAN RECOVERY\n\n"+
+   "1. Pastikan baterai cukup.\n"+
+   "2. Periksa kabel USB.\n"+
+   "3. Backup data penting.\n"+
+   "4. Gunakan prosedur resmi sesuai model HP.\n\n"+
+   "NEXORA belum melakukan flashing atau reset."
+  );
+ }else if(choice==="3"){
+  alert(
+   "Merek: "+(localStorage.getItem("nexoraBrand")||"Belum ada")+
+   "\nModel: "+(localStorage.getItem("nexoraModel")||"Belum ada")
+  );
+ }else if(choice!=="0"&&choice!==null){
+  alert("Pilihan tidak tersedia.");
+ }
 }
+
+// ===================================
+// MENU 09 - TECHNICIAN TEST
+// ===================================
+
+var testNames=[
+ "Device Info",
+ "USB Connect",
+ "Firmware Info",
+ "Manual Firmware",
+ "Backup",
+ "Restore",
+ "Diagnostics",
+ "Recovery",
+ "Tampilan dan navigasi"
+];
+
+window.openTechnicianTest=function(){
+ el("manualPanel").classList.add("hidden");
+ el("testPanel").classList.remove("hidden");
+
+ renderTests();
+
+ el("testPanel").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
+};
+
+function renderTests(){
+ var saved={};
+
+ try{
+  saved=JSON.parse(localStorage.getItem("nexoraTests")||"{}");
+ }catch(e){}
+
+ var list=el("testList");
+ list.innerHTML="";
+
+ for(var i=0;i<testNames.length;i++){
+  var row=document.createElement("div");
+  row.className="test-row";
+
+  var label=document.createElement("label");
+  label.innerText=(i+1)+". "+testNames[i];
+
+  var select=document.createElement("select");
+  select.id="test_"+i;
+
+  var choices=["BELUM DITES","PASS","FAIL"];
+
+  for(var j=0;j<choices.length;j++){
+   var option=document.createElement("option");
+   option.value=choices[j];
+   option.textContent=choices[j];
+   select.appendChild(option);
+  }
+
+  if(saved.results && saved.results[i]){
+   select.value=saved.results[i];
+  }
+
+  select.onchange=updateTestSummary;
+
+  row.appendChild(label);
+  row.appendChild(select);
+  list.appendChild(row);
+ }
+
+ el("testNotes").value=saved.notes||"";
+ updateTestSummary();
+}
+
+function getTestResults(){
+ var results={};
+
+ for(var i=0;i<testNames.length;i++){
+  var field=el("test_"+i);
+  results[i]=field?field.value:"BELUM DITES";
+ }
+
+ return results;
+}
+
+function updateTestSummary(){
+ var results=getTestResults();
+ var pass=0;
+ var fail=0;
+ var pending=0;
+
+ for(var i=0;i<testNames.length;i++){
+  if(results[i]==="PASS")pass++;
+  else if(results[i]==="FAIL")fail++;
+  else pending++;
+ }
+
+ var summary="PASS: "+pass+
+  " | FAIL: "+fail+
+  " | BELUM DITES: "+pending;
+
+ el("testSummary").innerText=summary;
+ el("testStatus").innerText="TECHNICIAN TEST: "+summary;
+}
+
+function saveTechnicianTest(){
+ var data={
+  tanggal:new Date().toLocaleString("id-ID"),
+  perangkat:el("brand").value+" "+el("model").value,
+  results:getTestResults(),
+  notes:el("testNotes").value
+ };
+
+ try{
+  localStorage.setItem("nexoraTests",JSON.stringify(data));
+  updateTestSummary();
+  setResult("TEST RESULTS SAVED");
+  alert("Hasil pengujian teknisi berhasil disimpan.");
+ }catch(e){
+  alert("Gagal menyimpan hasil tes: "+e.message);
+ }
+}
+
+function downloadTestReport(){
+ var results=getTestResults();
+
+ var report="NEXORA TECHNICIAN TEST REPORT\n";
+ report+="VERSION: 2.1\n";
+ report+="TANGGAL: "+new Date().toLocaleString("id-ID")+"\n";
+ report+="PERANGKAT: "+el("brand").value+" "+el("model").value+"\n\n";
+
+ for(var i=0;i<testNames.length;i++){
+  report+=(i+1)+". "+testNames[i]+"\n";
+  report+="HASIL: "+results[i]+"\n\n";
+ }
+
+ report+="CATATAN TEKNISI:\n"+el("testNotes").value+"\n";
+
+ var blob=new Blob([report],{
+  type:"text/plain;charset=utf-8"
+ });
+
+ var url=URL.createObjectURL(blob);
+ var a=document.createElement("a");
+
+ a.href=url;
+ a.download="NEXORA-TECHNICIAN-REPORT.txt";
+
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+
+ setTimeout(function(){
+  URL.revokeObjectURL(url);
+ },1500);
+}
+
+// ===================================
+// LOAD DATA
+// ===================================
 
 window.onload=function(){
  try{
-  const brand=localStorage.getItem("nexoraBrand");
-  const model=localStorage.getItem("nexoraModel");
+  var brand=localStorage.getItem("nexoraBrand");
+  var model=localStorage.getItem("nexoraModel");
 
-  if(brand){
-   document.getElementById("brand").value=brand;
-  }
+  if(brand)el("brand").value=brand;
 
   if(model){
-   document.getElementById("model").value=model;
-   document.getElementById("deviceResult").innerText=
-    "Perangkat: "+brand+" "+model+" (tersimpan)";
+   el("model").value=model;
+   el("deviceResult").innerText=
+    "Perangkat: "+(brand||"")+" "+model+" (tersimpan)";
   }
 
- }catch(error){
-  document.getElementById("deviceResult").innerText=
-   "Penyimpanan browser tidak tersedia.";
+  var saved=JSON.parse(localStorage.getItem("nexoraTests")||"{}");
+
+  if(saved.results){
+   var pass=0;
+   var fail=0;
+   var pending=0;
+
+   for(var i=0;i<testNames.length;i++){
+    var value=saved.results[i]||"BELUM DITES";
+    if(value==="PASS")pass++;
+    else if(value==="FAIL")fail++;
+    else pending++;
+   }
+
+   el("testStatus").innerText=
+    "TECHNICIAN TEST: "+pass+" PASS / "+fail+" FAIL / "+pending+" BELUM DITES";
+  }
+ }catch(e){
+  console.log("NEXORA load:",e);
  }
 };
-
 </script>
+
 </body>
 </html>
