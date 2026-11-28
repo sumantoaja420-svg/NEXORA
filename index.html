@@ -293,16 +293,50 @@ function showFirmware(){
  );
 }
 
+
 function showBackup(){
  const d=getDevice();
  if(!d)return;
 
- alert(
-  "NEXORA BACKUP\n\n"+
-  "Perangkat: "+d.brand+" "+d.model+
-  "\nStatus: Belum dijalankan."
- );
+ const backupData={
+  aplikasi:"NEXORA",
+  versi:"1.0",
+  tanggal:new Date().toLocaleString("id-ID"),
+  perangkat:{
+   merek:d.brand,
+   model:d.model
+  }
+ };
+
+ try{
+  const data=JSON.stringify(backupData,null,2);
+  const blob=new Blob([data],{
+   type:"application/json"
+  });
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download="NEXORA-BACKUP.json";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  URL.revokeObjectURL(url);
+
+  alert(
+   "NEXORA BACKUP BERHASIL\n\n"+
+   "Perangkat: "+d.brand+" "+d.model+
+   "\nFile: NEXORA-BACKUP.json"+
+   "\nStatus: Cadangan data NEXORA dibuat."
+  );
+
+ }catch(error){
+  alert("Backup gagal: "+error.message);
+ }
 }
+
 
 function showDiagnostics(){
  const d=getDevice();
